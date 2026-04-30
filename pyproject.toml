@@ -3,14 +3,16 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rdm-parser"
+name = "rdm-notebook-workflow"
 version = "0.1.0"
-description = "Reusable parsing library for time series data standardization"
+description = "Example notebook workflow for parsing and uploading time series data using rdm-parser"
 requires-python = ">=3.10"
 dependencies = [
     "rdm-parser @ git+https://github.com/stefanrattay1/parsing_library.git",
     "jupyter",
     "pymongo>=4.0",
+    "python-dotenv>=1.0",
+    "pandas>=2.0",
 ]
 
 [project.optional-dependencies]
@@ -18,10 +20,16 @@ dev = [
     "pytest>=8.0",
     "pytest-cov",
     "ruff>=0.5",
+    "mongomock>=4.1",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["rdm_notebook_workflow"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests as slow (deselect with -m 'not slow')",
+]
 
 [tool.ruff]
 line-length = 120
