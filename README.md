@@ -84,3 +84,7 @@ The notebook will:
 1. Import `rdm_parser.parse_file` from the `rdm-parser` library.
 2. Parse both provided data files (`BZ011_Rohdaten.dat` and `test_greenlight.csv`).
 3. Either upload the standardized records to MongoDB or write a MongoDB-compatible JSON file.
+
+# AI Assistance Disclosure
+
+AI assistance was used for research of docker image options, advice along the way and for agentic coding. Agentic coding (claude code with sonnet4.6 and opus4.7) included: empty structure generation, python methods code generation with input, output and  intended logic as a prompt. The roadmap was written by hand and added to context as a reference for the agent. Some of the notebook's cells (python methods) are optimized using AI.
