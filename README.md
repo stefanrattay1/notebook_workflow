@@ -4,7 +4,7 @@ Example usage of the `rdm-parser` library inside a Jupyter Notebook. Demonstrate
 
 **Requirements:** Python 3.10 or later
 
-The library is pure Python (≥3.10) with no extern dependencies. For python installation on Linux, you can use:
+The library is pure Python (≥3.10) with no external dependencies. For python installation on Linux, you can use:
 
 ```bash
 sudo apt update && sudo apt install -y python3 python3-pip
@@ -34,10 +34,10 @@ pip install .
 This installs `rdm-parser` from GitHub (https://github.com/stefanrattay1/parsing_library) and all notebook dependencies automatically.
 
 > [!NOTE]
-> To develop against a local clone of the library instead, install it first in editable mode, then install this project:
+> To develop against a local clone of the library instead, install this project first, then overlay the editable clone (otherwise `pip install .` will reinstall `rdm-parser` from the git URL declared in `pyproject.toml` and clobber the editable install):
 > ```bash
-> pip install -e /path/to/parsing_library
 > pip install .
+> pip install -e /path/to/parsing_library --force-reinstall --no-deps
 > ```
 
 ## Configuration
@@ -81,9 +81,11 @@ jupyter notebook notebooks/mongodb_upload.ipynb
 > ```
 
 The notebook will:
-1. Import `rdm_parser.parse_file` from the `rdm-parser` library.
+1. Call `parse_dataset` from the local `rdm_notebook_workflow` helper, which wraps `rdm_parser.parse_file` from the `rdm-parser` library and auto-discovers companion metadata files.
 2. Parse both provided data files (`BZ011_Rohdaten.dat` and `test_greenlight.csv`).
 3. Either upload the standardized records to MongoDB or write a MongoDB-compatible JSON file.
+
+The sample data files in [`data/`](data/) are committed alongside the notebook so it runs end-to-end without external downloads.
 
 # AI Assistance Disclosure
 
