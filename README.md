@@ -26,8 +26,8 @@ winget search Python.Python
 Create and activate a virtual environment, then install the project:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3 -m venv .venv           # Windows: python -m venv .venv
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install .
 ```
 
@@ -69,6 +69,7 @@ docker compose down            # stop (add -v to wipe the data volume)
 
 Start MongoDB **before** launching the notebook — otherwise the preflight check will silently fall back to JSON output. Then, with the venv activated:
 
+You can run the notebooks code inside the notebook, or do this:
 ```bash
 jupyter notebook notebooks/mongodb_upload.ipynb
 ```
